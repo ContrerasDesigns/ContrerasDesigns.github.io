@@ -1,1 +1,872 @@
-<h1>Contreras Designs - Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contreras Designs LLC | DesignedInTX.com</title>
+  <meta name="description" content="Aerospace CAD, official engineering CAD workflows, rapid prototyping, ODM hardware manufacturing, and smart systems built in Brownsville, Texas." />
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Technical) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            surface: '#0C0D10',
+            surfaceelevated: '#14161B',
+            hairline: '#24272E',
+            silver: '#A1A7B3',
+            chrome: '#E5E7EB'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle monochrome engineering coordinate grid */
+    .orbital-grid {
+      background-color: #050505;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+    }
+
+    /* Crisp TOP SECRET classified stamp overlay on blurred cards */
+    .top-secret-stamp {
+      letter-spacing: 0.24em;
+      transform: rotate(-10deg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-chrome font-sans antialiased selection:bg-white/20 selection:text-white">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo (CD_Logo_White.PNG with inline SVG fallback) -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg bg-surfaceelevated border border-hairline flex items-center justify-center group-hover:border-white/50 transition-colors overflow-hidden p-1.5">
+            <img
+              id="brand-logo-img"
+              src="CD_Logo_White.PNG"
+              alt="Contreras Designs Orbital Emblem"
+              class="w-full h-full object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('brand-logo-fallback').classList.remove('hidden');"
+            />
+            <svg id="brand-logo-fallback" class="hidden w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M50 12C31.5 12 16.3 25.8 14.3 43.6L26.5 41.2C29.4 30.8 38.9 23.2 50 23.2C54.6 23.2 58.9 24.5 62.6 26.7L70.8 18.5C64.9 14.4 57.7 12 50 12Z" fill="#FFFFFF" />
+              <path d="M50 88C68.5 88 83.7 74.2 85.7 56.4L73.5 58.8C70.6 69.2 61.1 76.8 50 76.8C45.4 76.8 41.1 75.5 37.4 73.3L29.2 81.5C35.1 85.6 42.3 88 50 88Z" fill="#FFFFFF" />
+              <path d="M88 22C74 20 50 35 32 54C16 71 8 83 13 87C18 91 34 82 54 66" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-white tracking-wider text-sm sm:text-base leading-tight">
+              CONTRERAS DESIGNS
+            </span>
+            <span class="font-mono text-[11px] text-silver tracking-wide">
+              DesignedInTX.com
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-silver" aria-label="Main Navigation">
+          <a href="#capabilities" class="hover:text-white transition-colors">Capabilities</a>
+          <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+          <a href="#process" class="hover:text-white transition-colors">Process</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-chrome text-obsidian font-semibold text-sm transition-all">
+            Start a Project
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2.5 rounded-lg bg-surface border border-hairline text-silver hover:text-white hover:border-white/40 transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-hairline">
+      <div class="px-4 pt-3 pb-5 space-y-2">
+        <a href="#capabilities" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-chrome hover:bg-surfaceelevated hover:text-white font-medium">Capabilities</a>
+        <a href="#portfolio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-chrome hover:bg-surfaceelevated hover:text-white font-medium">Portfolio</a>
+        <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-chrome hover:bg-surfaceelevated hover:text-white font-medium">Process</a>
+        <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-chrome hover:bg-surfaceelevated hover:text-white font-medium">About</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-chrome hover:bg-surfaceelevated hover:text-white font-medium">Contact</a>
+        <div class="pt-2">
+          <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-lg bg-white hover:bg-chrome text-obsidian font-semibold text-sm transition-colors">
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="relative orbital-grid border-b border-hairline overflow-hidden">
+      <div class="pointer-events-none absolute -top-28 right-0 w-96 h-96 bg-white/[0.04] rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="max-w-4xl space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surfaceelevated border border-hairline">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            <span class="font-mono text-xs sm:text-[13px] text-silver tracking-wide">
+              BROWNSVILLE, TEXAS // AEROSPACE CAD &amp; OFFICIAL ENGINEERING CAD
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight leading-[1.05]">
+            Precision Engineered.<br />
+            <span class="text-silver">
+              Manufactured in Texas.
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl text-silver max-w-2xl leading-relaxed">
+            From aerospace CAD and official engineering CAD documentation to rapid prototyping and Original Design Manufacturing (ODM). Over a decade of aerospace design rigor applied to smart hardware, custom assemblies, and production systems.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-chrome text-obsidian font-semibold text-sm sm:text-base transition-all">
+              Start a Project
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-surface hover:bg-surfaceelevated border border-hairline hover:border-white/40 text-chrome font-semibold text-sm sm:text-base transition-all">
+              View Portfolio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. CORE CAPABILITIES (4-CARD GRID)
+         ========================================================= -->
+    <section id="capabilities" class="py-20 sm:py-24 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <p class="font-mono text-xs text-silver tracking-widest uppercase mb-2">
+            // Core Capabilities
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            Engineering Discipline Meets Production Agility
+          </h2>
+          <p class="mt-4 text-silver text-base sm:text-lg">
+            Every engagement follows official engineering CAD standards, tight geometric tolerances, and practical manufacturing readiness from day one.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Capability 01 -->
+          <article class="group rounded-xl bg-surface border border-hairline hover:border-white/40 p-6 sm:p-8 transition-all duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-xs font-semibold text-white px-2.5 py-1 rounded bg-surfaceelevated border border-hairline">
+                01 / MECHANICAL
+              </span>
+              <svg class="w-6 h-6 text-silver group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Aerospace CAD &amp; Mechanical Design
+            </h3>
+            <p class="text-silver text-sm sm:text-base leading-relaxed">
+              Aerospace CAD modeling, official engineering CAD drawings, reverse engineering, custom industrial brackets, and Design for Manufacturing (DFM).
+            </p>
+          </article>
+
+          <!-- Capability 02 -->
+          <article class="group rounded-xl bg-surface border border-hairline hover:border-white/40 p-6 sm:p-8 transition-all duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-xs font-semibold text-white px-2.5 py-1 rounded bg-surfaceelevated border border-hairline">
+                02 / MANUFACTURING
+              </span>
+              <svg class="w-6 h-6 text-silver group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Original Design Manufacturing (ODM)
+            </h3>
+            <p class="text-silver text-sm sm:text-base leading-relaxed">
+              End-to-end hardware development, embedded NFC integration, inspection workflows, and retail-ready production runs.
+            </p>
+          </article>
+
+          <!-- Capability 03 -->
+          <article class="group rounded-xl bg-surface border border-hairline hover:border-white/40 p-6 sm:p-8 transition-all duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-xs font-semibold text-white px-2.5 py-1 rounded bg-surfaceelevated border border-hairline">
+                03 / ADDITIVE
+              </span>
+              <svg class="w-6 h-6 text-silver group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Rapid Prototyping &amp; Polymer Production
+            </h3>
+            <p class="text-silver text-sm sm:text-base leading-relaxed">
+              Functional multi-color polymer hardware, fast engineering iterations, and repeatable low-to-mid volume batch runs.
+            </p>
+          </article>
+
+          <!-- Capability 04 -->
+          <article class="group rounded-xl bg-surface border border-hairline hover:border-white/40 p-6 sm:p-8 transition-all duration-200">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-xs font-semibold text-white px-2.5 py-1 rounded bg-surfaceelevated border border-hairline">
+                04 / SYSTEMS
+              </span>
+              <svg class="w-6 h-6 text-silver group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Smart Hardware &amp; Custom Systems
+            </h3>
+            <p class="text-silver text-sm sm:text-base leading-relaxed">
+              NFC smart-tag hardware ecosystems, web tools, automated displays, and custom embedded control systems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. HARDWARE & SYSTEMS PORTFOLIO (PAWTAP + 3 TOP SECRET CARDS)
+         ========================================================= -->
+    <section id="portfolio" class="py-20 sm:py-24 bg-surface/60 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="font-mono text-xs text-silver tracking-widest uppercase mb-2">
+            // Hardware &amp; Systems Portfolio
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            Active &amp; Classified Programs
+          </h2>
+          <p class="mt-4 text-silver text-base sm:text-lg">
+            Public hardware program details alongside restricted development tracks under active engineering hold.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Active Featured Project: PawTap -->
+          <article class="group rounded-xl bg-surface border border-white/30 hover:border-white/60 overflow-hidden transition-all duration-200 flex flex-col">
+            <div class="h-44 bg-obsidian border-b border-hairline p-6 flex items-center justify-center relative overflow-hidden">
+              <div class="absolute top-3 left-3 font-mono text-[11px] text-silver">PROG // PT-ODM-01</div>
+              <span class="absolute top-3 right-3 font-mono text-[11px] font-semibold text-white bg-surfaceelevated border border-white/25 px-2.5 py-1 rounded">
+                ODM Partner
+              </span>
+              <svg class="w-24 h-24 text-white group-hover:scale-105 transition-transform duration-300" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="54" r="32" fill="#14161B" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="50" cy="24" r="5" fill="#050505" stroke="#A1A7B3" stroke-width="2" />
+                <path d="M38 56C41 51 45 48 50 48C55 48 59 51 62 56" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                <path d="M43 62C45 59 47.5 57.5 50 57.5C52.5 57.5 55 59 57 62" stroke="#A1A7B3" stroke-width="2" stroke-linecap="round" />
+                <circle cx="50" cy="67" r="2.5" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">
+                  PawTap (ODM Smart Pet ID Tags)
+                </h3>
+                <p class="text-silver text-sm sm:text-base leading-relaxed">
+                  Original Design Manufacturer for multi-color polymer pet collar tags with embedded NFC chips, official engineering CAD controls, and retail-ready assembly.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between font-mono text-xs text-silver">
+                <span>MULTI-COLOR POLYMER + NFC</span>
+                <span class="text-white">ACTIVE ODM</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Placeholder 1: TOP SECRET -->
+          <article class="relative rounded-xl bg-surface border border-hairline overflow-hidden select-none min-h-[280px] flex flex-col justify-between" aria-label="Classified Project 01">
+            <div class="filter blur-md opacity-45 pointer-events-none p-6 flex-1 flex flex-col justify-between">
+              <div class="h-32 bg-obsidian border border-hairline rounded-lg flex items-center justify-center font-mono text-xs text-silver">
+                SUBASSEMBLY // REDACTED-A
+              </div>
+              <div class="mt-4 space-y-2">
+                <div class="h-5 w-2/3 bg-white/20 rounded"></div>
+                <div class="h-3.5 w-full bg-white/10 rounded"></div>
+                <div class="h-3.5 w-4/5 bg-white/10 rounded"></div>
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-obsidian/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center">
+              <span class="top-secret-stamp inline-block px-4 py-1.5 rounded border-2 border-white bg-obsidian/90 font-mono text-sm sm:text-base font-bold text-white uppercase">
+                TOP SECRET
+              </span>
+              <span class="mt-4 font-mono text-[11px] text-silver tracking-widest uppercase">
+                CLASSIFICATION // RESTRICTED
+              </span>
+            </div>
+          </article>
+
+          <!-- Placeholder 2: TOP SECRET -->
+          <article class="relative rounded-xl bg-surface border border-hairline overflow-hidden select-none min-h-[280px] flex flex-col justify-between" aria-label="Classified Project 02">
+            <div class="filter blur-md opacity-45 pointer-events-none p-6 flex-1 flex flex-col justify-between">
+              <div class="h-32 bg-obsidian border border-hairline rounded-lg flex items-center justify-center font-mono text-xs text-silver">
+                SUBASSEMBLY // REDACTED-B
+              </div>
+              <div class="mt-4 space-y-2">
+                <div class="h-5 w-3/5 bg-white/20 rounded"></div>
+                <div class="h-3.5 w-full bg-white/10 rounded"></div>
+                <div class="h-3.5 w-3/4 bg-white/10 rounded"></div>
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-obsidian/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center">
+              <span class="top-secret-stamp inline-block px-4 py-1.5 rounded border-2 border-white bg-obsidian/90 font-mono text-sm sm:text-base font-bold text-white uppercase">
+                TOP SECRET
+              </span>
+              <span class="mt-4 font-mono text-[11px] text-silver tracking-widest uppercase">
+                CLASSIFICATION // RESTRICTED
+              </span>
+            </div>
+          </article>
+
+          <!-- Placeholder 3: TOP SECRET -->
+          <article class="relative rounded-xl bg-surface border border-hairline overflow-hidden select-none min-h-[280px] flex flex-col justify-between" aria-label="Classified Project 03">
+            <div class="filter blur-md opacity-45 pointer-events-none p-6 flex-1 flex flex-col justify-between">
+              <div class="h-32 bg-obsidian border border-hairline rounded-lg flex items-center justify-center font-mono text-xs text-silver">
+                SUBASSEMBLY // REDACTED-C
+              </div>
+              <div class="mt-4 space-y-2">
+                <div class="h-5 w-1/2 bg-white/20 rounded"></div>
+                <div class="h-3.5 w-full bg-white/10 rounded"></div>
+                <div class="h-3.5 w-5/6 bg-white/10 rounded"></div>
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-obsidian/55 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center">
+              <span class="top-secret-stamp inline-block px-4 py-1.5 rounded border-2 border-white bg-obsidian/90 font-mono text-sm sm:text-base font-bold text-white uppercase">
+                TOP SECRET
+              </span>
+              <span class="mt-4 font-mono text-[11px] text-silver tracking-widest uppercase">
+                CLASSIFICATION // RESTRICTED
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ENGINEERING PROCESS (4-STEP HORIZONTAL TIMELINE)
+         ========================================================= -->
+    <section id="process" class="py-20 sm:py-24 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <p class="font-mono text-xs text-silver tracking-widest uppercase mb-2">
+            // Workflow
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            Engineering Process
+          </h2>
+          <p class="mt-4 text-silver text-base sm:text-lg">
+            A structured four-phase pipeline moving concepts through aerospace CAD, physical prototyping, and production.
+          </p>
+        </div>
+
+        <div class="relative">
+          <div class="hidden lg:block absolute top-8 left-0 right-0 h-px bg-hairline" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="relative rounded-xl bg-surface border border-hairline p-6">
+              <div class="w-12 h-12 rounded-lg bg-surfaceelevated border border-white/30 flex items-center justify-center font-mono font-bold text-white mb-5 relative z-10">
+                01
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Concept &amp; Aerospace CAD
+              </h3>
+              <p class="text-silver text-sm leading-relaxed">
+                Requirements definition, aerospace CAD architecture, and tolerance evaluation.
+              </p>
+            </div>
+
+            <div class="relative rounded-xl bg-surface border border-hairline p-6">
+              <div class="w-12 h-12 rounded-lg bg-surfaceelevated border border-white/30 flex items-center justify-center font-mono font-bold text-white mb-5 relative z-10">
+                02
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Rapid Prototype
+              </h3>
+              <p class="text-silver text-sm leading-relaxed">
+                Fast physical iterations to verify fit, clearance, ergonomics, and function.
+              </p>
+            </div>
+
+            <div class="relative rounded-xl bg-surface border border-hairline p-6">
+              <div class="w-12 h-12 rounded-lg bg-surfaceelevated border border-white/30 flex items-center justify-center font-mono font-bold text-white mb-5 relative z-10">
+                03
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                Official Engineering CAD &amp; DFM
+              </h3>
+              <p class="text-silver text-sm leading-relaxed">
+                Official engineering CAD revisions, assembly documentation, and manufacturability checks.
+              </p>
+            </div>
+
+            <div class="relative rounded-xl bg-surface border border-hairline p-6">
+              <div class="w-12 h-12 rounded-lg bg-surfaceelevated border border-white/30 flex items-center justify-center font-mono font-bold text-white mb-5 relative z-10">
+                04
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-2">
+                ODM Production
+              </h3>
+              <p class="text-silver text-sm leading-relaxed">
+                Repeatable batch manufacturing, quality control, and finished delivery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ABOUT / ENGINEERING PEDIGREE SECTION
+         ========================================================= -->
+    <section id="about" class="py-20 sm:py-24 bg-surface/60 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <p class="font-mono text-xs text-silver tracking-widest uppercase">
+              // Engineering Pedigree
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+              Aerospace Rigor, Built in South Texas
+            </h2>
+            <p class="text-chrome text-base sm:text-lg leading-relaxed">
+              Contreras Designs LLC was founded by a former aerospace design engineer with over a decade of experience building hardware under strict standards. We apply aerospace CAD discipline and official engineering CAD control to commercial hardware and South Texas manufacturing.
+            </p>
+            <p class="text-silver text-base leading-relaxed">
+              From retail-ready smart tags to custom mechanical assemblies and systems, we turn demanding specifications into reliable physical products.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+            <div class="rounded-xl bg-surface border border-hairline p-5 flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-white">10+ Years</div>
+                <div class="text-sm text-silver font-medium mt-1">Aerospace Engineering</div>
+              </div>
+              <span class="font-mono text-xs text-silver">EXP</span>
+            </div>
+
+            <div class="rounded-xl bg-surface border border-hairline p-5 flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-white">100% TX</div>
+                <div class="text-sm text-silver font-medium mt-1">Designed &amp; Built in Brownsville</div>
+              </div>
+              <span class="font-mono text-xs text-silver">LOC</span>
+            </div>
+
+            <div class="rounded-xl bg-surface border border-hairline p-5 flex items-center justify-between">
+              <div>
+                <div class="font-display font-bold text-2xl sm:text-3xl text-white">End-to-End</div>
+                <div class="text-sm text-silver font-medium mt-1">CAD to Retail-Ready ODM</div>
+              </div>
+              <span class="font-mono text-xs text-silver">ODM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT & PROJECT INQUIRY SECTION
+         ========================================================= -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="font-mono text-xs text-silver tracking-widest uppercase mb-2">
+                // Start a Project
+              </p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                Let's Build Something Real
+              </h2>
+              <p class="mt-4 text-silver text-base leading-relaxed">
+                Have an ODM concept, an aerospace CAD requirement, or a custom hardware build? Submit your project brief below or email us directly.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-surface border border-hairline p-5 space-y-3">
+              <div class="font-mono text-xs text-silver uppercase tracking-wider">Direct Engineering Desk</div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <a href="mailto:team@designedintx.com" class="font-mono text-base sm:text-lg text-white hover:text-silver transition-colors font-medium break-all">
+                  team@designedintx.com
+                </a>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surfaceelevated hover:bg-hairline border border-hairline text-xs font-mono text-white transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5 text-silver" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span id="copy-email-label">Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-surface border border-hairline p-5 space-y-2 font-mono text-xs text-silver">
+              <div class="flex justify-between">
+                <span>LOCATION:</span>
+                <span class="text-white">Brownsville, Texas</span>
+              </div>
+              <div class="flex justify-between">
+                <span>COMPANY:</span>
+                <span class="text-white">Contreras Designs LLC</span>
+              </div>
+              <div class="flex justify-between">
+                <span>LEDGER:</span>
+                <span class="text-white">DesignedInTX_Inquiries</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Project Inquiry Form (Wired for APPS_SCRIPT_URL + DesignedInTX_Inquiries) -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-surface border border-hairline p-6 sm:p-8">
+              <form id="project-inquiry-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="inquiry-name" class="block text-xs font-mono text-silver uppercase tracking-wider mb-2">
+                      Your Name *
+                    </label>
+                    <input
+                      id="inquiry-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Alex Rivera"
+                      class="w-full px-4 py-3 rounded-lg bg-obsidian border border-hairline text-white placeholder-silver/50 focus:outline-none focus:border-white transition-colors text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="inquiry-email" class="block text-xs font-mono text-silver uppercase tracking-wider mb-2">
+                      Email Address *
+                    </label>
+                    <input
+                      id="inquiry-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="alex@company.com"
+                      class="w-full px-4 py-3 rounded-lg bg-obsidian border border-hairline text-white placeholder-silver/50 focus:outline-none focus:border-white transition-colors text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="inquiry-company" class="block text-xs font-mono text-silver uppercase tracking-wider mb-2">
+                      Company / Organization
+                    </label>
+                    <input
+                      id="inquiry-company"
+                      name="company"
+                      type="text"
+                      placeholder="Independent / Organization"
+                      class="w-full px-4 py-3 rounded-lg bg-obsidian border border-hairline text-white placeholder-silver/50 focus:outline-none focus:border-white transition-colors text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="inquiry-service" class="block text-xs font-mono text-silver uppercase tracking-wider mb-2">
+                      Service Scope
+                    </label>
+                    <select
+                      id="inquiry-service"
+                      name="service"
+                      class="w-full px-4 py-3 rounded-lg bg-obsidian border border-hairline text-white focus:outline-none focus:border-white transition-colors text-sm"
+                    >
+                      <option value="ODM Manufacturing">ODM Manufacturing</option>
+                      <option value="Aerospace & Official Engineering CAD">Aerospace &amp; Official Engineering CAD</option>
+                      <option value="Rapid Prototyping & Polymer Runs">Rapid Prototyping &amp; Polymer Runs</option>
+                      <option value="Smart Hardware & Custom Systems">Smart Hardware &amp; Custom Systems</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inquiry-details" class="block text-xs font-mono text-silver uppercase tracking-wider mb-2">
+                    Project Details *
+                  </label>
+                  <textarea
+                    id="inquiry-details"
+                    name="details"
+                    rows="4"
+                    required
+                    placeholder="Share target quantities, timeline, CAD status, or technical specifications..."
+                    class="w-full px-4 py-3 rounded-lg bg-obsidian border border-hairline text-white placeholder-silver/50 focus:outline-none focus:border-white transition-colors text-sm resize-y"
+                  ></textarea>
+                </div>
+
+                <div id="form-error-banner" class="hidden rounded-lg bg-surfaceelevated border border-white/40 px-4 py-3 text-sm text-white">
+                  Please enter your name, a valid email address, and project details before submitting.
+                </div>
+
+                <div id="form-success-banner" class="hidden rounded-lg bg-surfaceelevated border border-white/50 px-4 py-3.5 text-sm text-chrome">
+                  <p id="form-success-title" class="font-semibold text-white">Inquiry logged.</p>
+                  <p id="form-success-detail" class="mt-1 text-silver"></p>
+                </div>
+
+                <button
+                  id="submit-inquiry-btn"
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white hover:bg-chrome text-obsidian font-semibold text-sm transition-all"
+                >
+                  Submit Project Inquiry
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+       ========================================================= -->
+  <footer class="bg-surface border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="text-sm text-white font-medium">
+            &copy; 2026 Contreras Designs LLC. All rights reserved.
+          </p>
+          <p class="font-mono text-xs text-silver mt-1">
+            DesignedInTX.com | Brownsville, Texas
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-silver">
+          <a href="#capabilities" class="hover:text-white transition-colors">Capabilities</a>
+          <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+          <a href="#process" class="hover:text-white transition-colors">Process</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="mailto:team@designedintx.com" class="font-mono text-white hover:text-silver transition-colors">
+            team@designedintx.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CLIENT-SIDE INTERACTIVITY & INQUIRY DISPATCH
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Replace with your deployed Google Apps Script Web App URL for DesignedInTX_Inquiries
+      const APPS_SCRIPT_URL = '';
+      const SHEET_NAME = 'DesignedInTX_Inquiries';
+
+      // 1. Mobile Navigation Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose) {
+        if (!mobileMenu || !mobileMenuBtn || !iconOpen || !iconClose) return;
+        const isHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          toggleMobileMenu(false);
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            toggleMobileMenu(true);
+          });
+        });
+      }
+
+      // 2. One-Click Copy Email Button (iframe-safe using execCommand)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+
+      if (copyEmailBtn && copyEmailLabel) {
+        copyEmailBtn.addEventListener('click', function () {
+          const emailAddress = 'team@designedintx.com';
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailAddress;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyEmailLabel.textContent = 'Copied!';
+            setTimeout(function () {
+              copyEmailLabel.textContent = 'Copy Email';
+            }, 2200);
+          } catch (err) {
+            copyEmailLabel.textContent = emailAddress;
+          }
+        });
+      }
+
+      // 3. Project Inquiry Form -> Google Apps Script (DesignedInTX_Inquiries) with mailto fallback
+      const inquiryForm = document.getElementById('project-inquiry-form');
+      const errorBanner = document.getElementById('form-error-banner');
+      const successBanner = document.getElementById('form-success-banner');
+      const successTitle = document.getElementById('form-success-title');
+      const successDetail = document.getElementById('form-success-detail');
+      const submitBtn = document.getElementById('submit-inquiry-btn');
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+
+          const name = document.getElementById('inquiry-name').value.trim();
+          const email = document.getElementById('inquiry-email').value.trim();
+          const company = document.getElementById('inquiry-company').value.trim() || 'Not specified';
+          const service = document.getElementById('inquiry-service').value;
+          const details = document.getElementById('inquiry-details').value.trim();
+
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+          if (!name || !emailValid || !details) {
+            errorBanner.classList.remove('hidden');
+            successBanner.classList.add('hidden');
+            return;
+          }
+
+          errorBanner.classList.add('hidden');
+
+          const payload = {
+            timestamp: new Date().toISOString(),
+            sheet: SHEET_NAME,
+            name: name,
+            email: email,
+            company: company,
+            service: service,
+            details: details
+          };
+
+          if (APPS_SCRIPT_URL) {
+            try {
+              if (submitBtn) submitBtn.disabled = true;
+              await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+
+              successTitle.textContent = 'Inquiry sent to ' + SHEET_NAME + '.';
+              successDetail.textContent =
+                'Your request has been queued for ' +
+                SHEET_NAME +
+                ' and notification to team@designedintx.com.';
+              successBanner.classList.remove('hidden');
+              inquiryForm.reset();
+            } catch (err) {
+              errorBanner.textContent =
+                'Could not reach the inquiry endpoint. Please email team@designedintx.com directly.';
+              errorBanner.classList.remove('hidden');
+            } finally {
+              if (submitBtn) submitBtn.disabled = false;
+            }
+            return;
+          }
+
+          // Fallback when APPS_SCRIPT_URL is not yet configured
+          const subject = '[DesignedInTX Inquiry] ' + service + ' | ' + name;
+          const bodyLines = [
+            'Target Sheet: ' + SHEET_NAME,
+            'Name: ' + name,
+            'Email: ' + email,
+            'Company: ' + company,
+            'Service Scope: ' + service,
+            '',
+            'Project Details:',
+            details
+          ];
+
+          const mailtoUrl =
+            'mailto:team@designedintx.com?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(bodyLines.join('\n'));
+
+          window.location.href = mailtoUrl;
+          successTitle.textContent = 'Inquiry draft prepared for ' + SHEET_NAME + '.';
+          successDetail.textContent =
+            'Set APPS_SCRIPT_URL in index.html to write directly to ' +
+            SHEET_NAME +
+            ', or send the pre-filled email draft to team@designedintx.com.';
+          successBanner.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
